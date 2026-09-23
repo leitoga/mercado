@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Volviendo al programa…</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #F4F5F2;
+         color: #1C2230; font: 16px/1.5 "Segoe UI", system-ui, sans-serif; text-align: center; padding: 24px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #5B6272; max-width: 46ch; margin: 0 auto 16px; }
+  a { display: inline-block; background: #2F4B7C; color: #fff; text-decoration: none;
+      padding: 10px 20px; border-radius: 8px; font-weight: 700; }
+  #ayuda { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Volviendo al programa…</h1>
+  <div id="ayuda">
+    <p>Si no pasa nada, revisá que el programa esté abierto en esta PC (la ventana negra) y tocá el botón.</p>
+    <a id="volver" href="http://localhost:8000/">Volver al programa</a>
+  </div>
+</main>
+<script>
+  // MercadoLibre devuelve el navegador acá con ?code=...&state=...
+  // Esta página solo lo reenvía al programa que corre en esta misma PC.
+  // No guarda ni envía el código a ningún otro lado.
+  var destino = "http://localhost:8000/callback" + window.location.search;
+  document.getElementById("volver").href = destino;
+  window.location.replace(destino);
+  setTimeout(function () { document.getElementById("ayuda").style.display = "block"; }, 3000);
+</script>
+</body>
+</html>
