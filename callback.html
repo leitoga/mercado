@@ -28,7 +28,11 @@
   // MercadoLibre devuelve el navegador acá con ?code=...&state=...
   // Esta página solo lo reenvía al programa que corre en esta misma PC.
   // No guarda ni envía el código a ningún otro lado.
-  var destino = "http://localhost:8000/callback" + window.location.search;
+  // El programa manda su puerto adelante del state ("p8765.xxxx"). Las versiones viejas no lo
+  // mandan: esas vuelven al 8000 como siempre.
+  var m = /[?&]state=p(\d{2,5})\./.exec(window.location.search);
+  var puerto = m ? m[1] : "8000";
+  var destino = "http://localhost:" + puerto + "/callback" + window.location.search;
   document.getElementById("volver").href = destino;
   window.location.replace(destino);
   setTimeout(function () { document.getElementById("ayuda").style.display = "block"; }, 3000);
